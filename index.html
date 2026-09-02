@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theerthana Venkatachalam — Aspiring Software Engineer</title>
+<meta name="description" content="Portfolio of Theerthana Venkatachalam, an aspiring software engineer specializing in Java, Spring Boot, React.js and PostgreSQL.">
+<meta name="theme-color" content="#05070c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="bg-vignette"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+
+<!-- Command Palette -->
+<div id="cmdPalette" class="cmd-palette" style="display:none;" role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="cmd-palette-content">
+    <div class="cmd-palette-input-wrapper">
+      <span class="cmd-palette-icon">⌘</span>
+      <input id="cmdPaletteInput" class="cmd-palette-input" type="text" placeholder="Type a command or jump to section... (e.g. projects, theme, email)" aria-label="Search sections and commands">
+      <span class="cmd-palette-badge">ESC</span>
+    </div>
+    <ul id="cmdPaletteResults" class="cmd-palette-results" role="listbox">
+      <!-- Dynamically generated with keyboard navigation support -->
+    </ul>
+    <div class="cmd-palette-footer">
+      <span class="cmd-shortcut"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span class="cmd-shortcut"><kbd>↵</kbd> select</span>
+      <span class="cmd-shortcut"><kbd>ESC</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="dot"></span> theerthana.dev</div>
+  <div class="nav-tabs" id="navTabs">
+    <a href="#about" data-tab>about</a>
+    <a href="#skills" data-tab>skills</a>
+    <a href="#projects" data-tab>projects</a>
+    <a href="#experience" data-tab>experience</a>
+    <a href="#certifications" data-tab>certs</a>
+    <a href="#contact" data-tab>contact</a>
+  </div>
+  <div style="display:flex; gap:12px; align-items:center;">
+    <button id="cmdPaletteBtn" class="nav-icon-btn" title="Command palette (/ or cmd+k)" aria-label="Open command palette">⌘</button>
+    <button id="themeToggle" class="nav-icon-btn" title="Toggle dark/light mode" aria-label="Toggle theme">🌙</button>
+  </div>
+  <a class="nav-cta" href="#contact">connect →</a>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker"><span class="dot"></span> aspiring software engineer · open to internships &amp; SWE roles</div>
+        <h1>Theerthana Venkatachalam</h1>
+        <p class="hero-tagline grad">Building scalable, reliable software for real-world impact</p>
+        <p class="lede">An aspiring software engineer building scalable, reliable applications with Java, Spring Boot, React.js and PostgreSQL — shaped by an Electronics &amp; Communication Engineering foundation at AVS Engineering College, Salem.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary magnetic">View projects</a>
+          <a href="mailto:theerthanavenkatachalam8125@gmail.com" class="btn btn-ghost magnetic">theerthanavenkatachalam8125@gmail.com</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>Based in</b> Salem, Tamil Nadu</span>
+          <span><b>Stack</b> Java · React · PostgreSQL</span>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">8.3</div><div class="lbl">CGPA</div></div>
+          <div class="hero-stat"><div class="num">02</div><div class="lbl">Live Projects</div></div>
+          <div class="hero-stat"><div class="num">03</div><div class="lbl">Internships</div></div>
+          <div class="hero-stat"><div class="num">2027</div><div class="lbl">Graduating</div></div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="float-code fc1">git commit -m "ship it"</div>
+        <div class="float-code fc2">CREATE TABLE shipments (...)</div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+            <span class="terminal-title">theerthana — zsh — 80×24</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="prompt">theerthana@dev</span> <span class="out-key">~</span> % <span class="in" id="typedCmd"></span></div>
+            <div class="terminal-output" id="termOutput">
+              <div style="margin-top:14px;">
+                <div><span class="out-key">name</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span class="out-val">Theerthana Venkatachalam</span></div>
+                <div><span class="out-key">role</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span class="out-val">Aspiring Software Engineer</span></div>
+                <div><span class="out-key">stack</span>&nbsp;&nbsp;&nbsp;&nbsp;: <span class="accent">[Java, Spring Boot, React.js, PostgreSQL, Python]</span></div>
+                <div><span class="out-key">focus</span>&nbsp;&nbsp;&nbsp;&nbsp;: <span class="out-val">full-stack systems, REST APIs, OOP</span></div>
+                <div><span class="out-key">internship</span>: <span class="out-val">Infosys Springboard 7.0 — Java Full Stack Dev</span></div>
+                <div><span class="out-key">building</span>&nbsp;&nbsp;: <span class="out-val">Shipment Tracking &amp; Delivery Visibility Platform</span></div>
+                <div><span class="out-key">education</span>: <span class="out-val">B.E. ECE, AVS Engineering College · CGPA 8.3</span></div>
+                <div><span class="out-key">status</span>&nbsp;&nbsp;&nbsp;: <span style="color:var(--green);">● online — open to opportunities</span></div>
+              </div>
+            </div>
+            <!-- Interactive Live Terminal CLI -->
+            <div id="termCliHistory" class="term-cli-history"></div>
+            <div class="terminal-interactive" id="termInteractive" style="display:none; margin-top:12px;">
+              <div class="term-cli-line">
+                <span class="prompt">theerthana@dev</span> <span class="out-key">~</span> % 
+                <input type="text" id="termInput" class="term-cli-input" placeholder="type 'help' or commands..." autocomplete="off" spellcheck="false" aria-label="Interactive Terminal Command Line">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal-hint" id="terminalHint">tip: you can type commands like <code>help</code>, <code>skills</code>, <code>matrix</code>, <code>theme</code> in the terminal ↵</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="eyebrow"><span class="num">01</span><span class="sep">·</span><span class="path">~/about</span></div>
+      <h2 class="section-title reveal"><span class="title-icon" style="color:var(--blue);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></span>Who Am I</h2>
+
+      <div class="panel about-bio reveal">
+        <p>I'm <b>Theerthana Venkatachalam</b>, an <b>aspiring software engineer</b> — specifically an aspiring Java Full Stack Developer — and an Electronics &amp; Communication Engineering (ECE) student with a strong passion for software development and problem-solving.</p>
+        <p>My primary expertise is in <b>Java, Spring Boot, React.js, PostgreSQL and SQL</b>. I enjoy building scalable web applications, designing responsive user interfaces, and developing efficient backend systems using modern technologies.</p>
+        <p>Currently, I'm working as a Software Development Intern through the <b>Infosys Springboard Internship 7.0</b>, where I'm contributing to the development of a <b>Shipment Tracking &amp; Delivery Visibility Platform</b>. As part of this project, I'm involved in designing RESTful APIs with Spring Boot, integrating PostgreSQL databases, developing React-based frontend components, and implementing real-time shipment tracking features while following Agile development practices.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel profile-card reveal">
+          <div class="profile-head">
+            <div class="avatar">TV</div>
+            <div>
+              <div class="profile-name">Theerthana Venkatachalam</div>
+              <div class="profile-role">Aspiring Software Engineer · B.E. ECE</div>
+            </div>
+          </div>
+          <div class="status-row"><span class="k">location</span><span class="v">Salem, Tamil Nadu</span></div>
+          <div class="status-row"><span class="k">institution</span><span class="v">AVS Engineering College</span></div>
+          <div class="status-row"><span class="k">graduating</span><span class="v">2027</span></div>
+          <div class="status-row"><span class="k">cgpa</span><span class="v">8.3 <span class="status-v-dot"></span></span></div>
+          <div class="status-row"><span class="k">languages</span><span class="v">English, Tamil</span></div>
+          <div class="strength-tags">
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Adaptability</span>
+            <span class="tag">Team Collaboration</span>
+            <span class="tag">Quick Learner</span>
+            <span class="tag">Time Management</span>
+          </div>
+        </div>
+
+        <div class="panel boot-log reveal">
+          <div class="boot-line">
+            <div class="tstamp">2023 — 2027</div>
+            <div class="content">
+              <div class="title">B.E., Electronics &amp; Communication Engineering</div>
+              <div class="sub">AVS Engineering College, Salem</div>
+              <div class="desc">Coursework spans embedded systems, IoT and core CS fundamentals — data structures, DBMS and object-oriented programming — applied through full-stack coursework and internships.</div>
+              <span class="ok-badge">● CGPA 8.3 through Semester V</span>
+            </div>
+          </div>
+          <div class="boot-line">
+            <div class="tstamp">2022 — 2023</div>
+            <div class="content">
+              <div class="title">Higher Secondary Certificate</div>
+              <div class="sub">Government Girls Higher Secondary School</div>
+              <div class="desc">Built the foundation in mathematics and science that led into engineering — the starting commit of this whole repository.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="eyebrow"><span class="num">02</span><span class="sep">·</span><span class="path">~/skills --list</span></div>
+      <h2 class="section-title reveal"><span class="title-icon" style="color:var(--cyan);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>Skills</h2>
+
+      <!-- Active filter status banner -->
+      <div class="skills-filter-status" id="skillsFilterStatus" style="display:none;">
+        <span>Filtering projects by skill: <b id="activeSkillName" class="active-skill-label"></b></span>
+        <button id="clearSkillFilter" class="clear-filter-btn" aria-label="Clear active skill filter">Clear filter ✕</button>
+      </div>
+
+      <div class="panel skills-panel reveal" id="skillsGrid">
+        <div class="skills-group">
+          <div class="skills-group-label">Languages</div>
+          <div class="skills-pills">
+            <span class="pill"><span class="pill-dot" style="background:var(--blue);"></span>Java</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--blue);"></span>Python</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-label">Frameworks &amp; Technologies</div>
+          <div class="skills-pills">
+            <span class="pill"><span class="pill-dot" style="background:var(--cyan);"></span>Spring Boot</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--cyan);"></span>React.js</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--cyan);"></span>REST APIs</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-label">Database</div>
+          <div class="skills-pills">
+            <span class="pill"><span class="pill-dot" style="background:var(--blue);"></span>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-label">Core Concepts</div>
+          <div class="skills-pills">
+            <span class="pill"><span class="pill-dot" style="background:var(--violet);"></span>Object-Oriented Programming</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--violet);"></span>Data Structures</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--violet);"></span>Embedded Systems</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-label">Tools</div>
+          <div class="skills-pills">
+            <span class="pill"><span class="pill-dot" style="background:var(--amber);"></span>Git &amp; GitHub</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--amber);"></span>Eclipse IDE</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--amber);"></span>VS Code</span>
+            <span class="pill"><span class="pill-dot" style="background:var(--amber);"></span>Tinkercad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="eyebrow"><span class="num">03</span><span class="sep">·</span><span class="path">~/projects --shipped</span></div>
+      <h2 class="section-title reveal"><span class="title-icon" style="color:var(--violet);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M10 12l-2 2 2 2M14 12l2 2-2 2"/></svg></span>Projects</h2>
+
+      <div class="projects-grid">
+        <div class="project-card reveal tilt" data-skills="Spring Boot,React.js,PostgreSQL,REST APIs,Java,Git & GitHub,Eclipse IDE,VS Code,Object-Oriented Programming,Data Structures">
+          <div class="project-image interactive-preview" id="projImg1" data-project="shipment">
+            <svg viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive Shipment Tracking & Delivery Telemetry Dashboard">
+              <defs>
+                <linearGradient id="shipBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5b8cff"/>
+                  <stop offset="50%" stop-color="#48e0e0"/>
+                  <stop offset="100%" stop-color="#a273ff"/>
+                </linearGradient>
+                <pattern id="shipGridPattern" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.08" class="svg-grid-line"/>
+                </pattern>
+                <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Canvas Base & Grid -->
+              <rect width="460" height="210" fill="var(--surface-2)"/>
+              <rect width="460" height="210" fill="url(#shipGridPattern)"/>
+              
+              <!-- Dynamic Cursor Radar Crosshair -->
+              <g id="shipRadarGroup" opacity="0">
+                <circle id="shipRadarCursor" cx="230" cy="100" r="24" fill="none" stroke="#48e0e0" stroke-width="0.8" stroke-dasharray="3,3" />
+                <circle id="shipRadarDot" cx="230" cy="100" r="2.5" fill="#48e0e0" />
+                <line id="shipRadarH" x1="0" y1="100" x2="460" y2="100" stroke="#48e0e0" stroke-width="0.4" stroke-dasharray="2,4" opacity="0.4"/>
+                <line id="shipRadarV" x1="230" y1="0" x2="230" y2="210" stroke="#48e0e0" stroke-width="0.4" stroke-dasharray="2,4" opacity="0.4"/>
+              </g>
+
+              <!-- Top Telemetry Badges (Well inside safe boundary) -->
+              <g transform="translate(16, 16)">
+                <rect width="154" height="22" rx="6" fill="rgba(91,140,255,0.12)" stroke="rgba(91,140,255,0.35)" stroke-width="0.8"/>
+                <text x="10" y="15" fill="#5b8cff" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.04em">📦 TRK-8924 · IN_TRANSIT</text>
+              </g>
+              <g transform="translate(322, 16)">
+                <rect width="122" height="22" rx="6" fill="rgba(61,220,151,0.12)" stroke="rgba(61,220,151,0.35)" stroke-width="0.8"/>
+                <circle cx="12" cy="11" r="3.5" fill="#3ddc97" class="anim-blink"/>
+                <text x="22" y="15" fill="#3ddc97" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.04em">LIVE ETA: 2h 15m</text>
+              </g>
+
+              <!-- Delivery Route Corridor Base Tracks -->
+              <path d="M 46 96 L 160 76 L 286 106 L 414 82" fill="none" stroke="rgba(91,140,255,0.2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="shipRouteTrack" d="M 46 96 L 160 76 L 286 106 L 414 82" fill="none" stroke="url(#shipBeamGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="anim-route-flow"/>
+              
+              <!-- Animated Delivery Carrier Packet Icon -->
+              <g class="anim-carrier-van">
+                <animateMotion path="M 46 96 L 160 76 L 286 106 L 414 82" dur="4s" repeatCount="indefinite" rotate="auto"/>
+                <circle r="6" fill="#48e0e0" filter="url(#nodeGlow)"/>
+                <circle r="2" fill="#ffffff"/>
+                <polygon points="4,0 -3,-3 -1,0 -3,3" fill="#080c16"/>
+              </g>
+
+              <!-- Interactive Milestone Stations (01 -> 04) -->
+              <!-- Station 01: Salem Hub -->
+              <g class="interactive-station interactive-node" data-station="1" data-title="Station 01: Salem Logistics Hub" data-info="Status: Picked Up &amp; Dispatched · Latency: 12ms · Weight: 2.4kg" transform="translate(46, 96)">
+                <circle class="node-ripple" r="15" fill="none" stroke="#5b8cff" stroke-width="1" opacity="0.4"/>
+                <circle class="node-core" r="8" fill="var(--surface-2)" stroke="#5b8cff" stroke-width="2"/>
+                <text x="0" y="3.5" fill="#5b8cff" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" text-anchor="middle">01</text>
+                <text x="0" y="22" fill="var(--text-dim)" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">SALEM</text>
+              </g>
+
+              <!-- Station 02: Bengaluru Gateway -->
+              <g class="interactive-station interactive-node" data-station="2" data-title="Station 02: Bengaluru Gateway" data-info="Status: In Transit (REST API Routed) · Speed: 68 km/h · Temp: 21°C" transform="translate(160, 76)">
+                <circle class="node-ripple" r="16" fill="none" stroke="#48e0e0" stroke-width="1" opacity="0.4"/>
+                <circle class="node-core" r="8.5" fill="var(--surface-2)" stroke="#48e0e0" stroke-width="2"/>
+                <text x="0" y="3.5" fill="#48e0e0" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" text-anchor="middle">02</text>
+                <text x="0" y="23" fill="var(--text-dim)" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">BLR HUB</text>
+              </g>
+
+              <!-- Station 03: Chennai Distribution -->
+              <g class="interactive-station interactive-node" data-station="3" data-title="Station 03: Chennai Sorting Facility" data-info="Status: Database Sync (PostgreSQL) · Checkpoint: Passed · 200 OK" transform="translate(286, 106)">
+                <circle class="node-ripple" r="16" fill="none" stroke="#a273ff" stroke-width="1" opacity="0.4"/>
+                <circle class="node-core" r="8.5" fill="var(--surface-2)" stroke="#a273ff" stroke-width="2"/>
+                <text x="0" y="3.5" fill="#a273ff" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" text-anchor="middle">03</text>
+                <text x="0" y="23" fill="var(--text-dim)" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">CHN GATE</text>
+              </g>
+
+              <!-- Station 04: Customer Destination -->
+              <g class="interactive-station interactive-node" data-station="4" data-title="Station 04: Final Customer Destination" data-info="Status: Out for Delivery · Handover ETA: 11:45 AM · Live Portal" transform="translate(414, 82)">
+                <circle class="node-ripple anim-pulse-ring" r="19" fill="none" stroke="#3ddc97" stroke-width="1.2" opacity="0.5"/>
+                <circle class="node-core" r="9" fill="var(--surface-2)" stroke="#3ddc97" stroke-width="2"/>
+                <text x="0" y="3.5" fill="#3ddc97" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" text-anchor="middle">04</text>
+                <text x="0" y="24" fill="#3ddc97" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" text-anchor="middle">DEST</text>
+              </g>
+
+              <!-- Bottom Telemetry HUD Box -->
+              <g transform="translate(16, 148)">
+                <rect width="428" height="48" rx="8" fill="rgba(8,12,22,0.85)" stroke="var(--border-strong)" stroke-width="1"/>
+                
+                <!-- Progress Bar -->
+                <text x="14" y="16" fill="var(--text-faint)" font-family="'JetBrains Mono', monospace" font-size="8" letter-spacing="0.05em">PROGRESS · 78% IN TRANSIT</text>
+                <rect x="14" y="22" width="280" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
+                <rect id="shipProgressFill" x="14" y="22" width="218" height="4" rx="2" fill="url(#shipBeamGrad)"/>
+                
+                <text id="shipTelemetryMsg" x="14" y="39" fill="var(--text)" font-family="'JetBrains Mono', monospace" font-size="8.8">
+                  Route: Salem ➔ BLR Hub ➔ CHN Gate · Speed: 68 km/h · PostgreSQL Synced
+                </text>
+
+                <!-- Interactive Ping Action Button -->
+                <g id="btnSimulateShipment" class="interactive-btn" cursor="pointer" transform="translate(310, 8)">
+                  <rect width="106" height="32" rx="6" fill="rgba(72,224,224,0.14)" stroke="#48e0e0" stroke-width="1"/>
+                  <text x="53" y="20" fill="#48e0e0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" text-anchor="middle">⚡ PING ROUTE</text>
+                </g>
+              </g>
+            </svg>
+            <!-- Interactive Node Tooltip HUD -->
+            <div class="project-hud-tooltip" id="hudTooltip1" style="display:none;"></div>
+            <div class="project-hud-hint">Hover stations or click [⚡ PING ROUTE] ✦</div>
+          </div>
+          <div class="project-top">
+            <span class="project-status active"><span class="dot"></span> internship build</span>
+            <div class="project-title">Shipment Tracking &amp; Delivery Visibility Platform</div>
+            <p class="project-desc">A full-stack shipment tracking platform with separate Admin and Customer dashboards, built during the Infosys Springboard internship in an Agile team environment.</p>
+          </div>
+          <div class="arch-viz">
+            <span class="arch-node">React.js</span><span class="arch-arrow">→</span>
+            <span class="arch-node">Axios / REST</span><span class="arch-arrow">→</span>
+            <span class="arch-node">Spring Boot</span><span class="arch-arrow">→</span>
+            <span class="arch-node">PostgreSQL</span>
+          </div>
+          <div class="stack-row">
+            <span class="tag">Spring Boot</span><span class="tag">React.js</span><span class="tag">PostgreSQL</span><span class="tag">REST API</span>
+          </div>
+          <ul class="feature-list">
+            <li>Role-based authentication for Admin and Customer dashboards</li>
+            <li>Shipment management, live tracking and analytics dashboard</li>
+            <li>Full CRUD operations backed by PostgreSQL</li>
+            <li>Frontend and backend connected via Axios and REST APIs</li>
+          </ul>
+          <div class="project-foot">
+            <a href="https://github.com/Theerthana254" class="mini-btn" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="mini-btn disabled">Live demo — internal</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal tilt" data-skills="Python,Whisper AI,Hugging Face,Speech Recognition,TTS,VS Code,Git & GitHub,Object-Oriented Programming,Data Structures">
+          <div class="project-image interactive-preview" id="projImg2" data-project="translator">
+            <svg viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive AI Voice Translator Studio">
+              <defs>
+                <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5b8cff"/>
+                  <stop offset="50%" stop-color="#48e0e0"/>
+                  <stop offset="100%" stop-color="#a273ff"/>
+                </linearGradient>
+                <linearGradient id="eqBarGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#5b8cff" stop-opacity="0.15"/>
+                  <stop offset="100%" stop-color="#48e0e0" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="eqOutGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#a273ff" stop-opacity="0.15"/>
+                  <stop offset="100%" stop-color="#3ddc97" stop-opacity="0.9"/>
+                </linearGradient>
+                <pattern id="audioGrid2" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="12" cy="12" r="0.75" fill="currentColor" opacity="0.1" class="svg-grid-dot"/>
+                </pattern>
+                <filter id="voiceGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Canvas Base & Matrix Grid -->
+              <rect width="460" height="210" fill="var(--surface-2)"/>
+              <rect width="460" height="210" fill="url(#audioGrid2)"/>
+              
+              <!-- Top Badges & Interactive Language Switcher -->
+              <g transform="translate(16, 16)">
+                <rect width="138" height="22" rx="6" fill="rgba(91,140,255,0.12)" stroke="rgba(91,140,255,0.35)" stroke-width="0.8"/>
+                <text id="lblAudioIn" x="10" y="15" fill="#5b8cff" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.04em">🎙️ AUDIO IN · EN</text>
+              </g>
+
+              <!-- Interactive Language Switcher Button -->
+              <g id="btnSwitchLang" class="interactive-btn" cursor="pointer" transform="translate(182, 16)">
+                <rect width="96" height="22" rx="6" fill="rgba(72,224,224,0.15)" stroke="#48e0e0" stroke-width="1"/>
+                <text id="lblLangMode" x="48" y="15" fill="#48e0e0" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" text-anchor="middle">EN ⇄ TA ✦</text>
+              </g>
+
+              <g transform="translate(306, 16)">
+                <rect width="138" height="22" rx="6" fill="rgba(162,115,255,0.12)" stroke="rgba(162,115,255,0.35)" stroke-width="0.8"/>
+                <circle cx="12" cy="11" r="3.5" fill="#a273ff" class="anim-blink"/>
+                <text id="lblAudioOut" x="22" y="15" fill="#a273ff" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.04em">🔊 TTS OUT · TA</text>
+              </g>
+
+              <!-- Left Side: Interactive Input Frequency Bars -->
+              <g class="eq-bars-group" id="eqInputBars" opacity="0.85">
+                <rect class="eq-bar" x="24" y="78" width="4" height="28" rx="2" fill="url(#eqBarGrad)" data-orig-h="28" data-orig-y="78"/>
+                <rect class="eq-bar" x="33" y="66" width="4" height="52" rx="2" fill="url(#eqBarGrad)" data-orig-h="52" data-orig-y="66"/>
+                <rect class="eq-bar" x="42" y="56" width="4" height="72" rx="2" fill="url(#eqBarGrad)" data-orig-h="72" data-orig-y="56"/>
+                <rect class="eq-bar" x="51" y="70" width="4" height="44" rx="2" fill="url(#eqBarGrad)" data-orig-h="44" data-orig-y="70"/>
+                <rect class="eq-bar" x="60" y="48" width="4" height="88" rx="2" fill="url(#eqBarGrad)" data-orig-h="88" data-orig-y="48"/>
+                <rect class="eq-bar" x="69" y="62" width="4" height="60" rx="2" fill="url(#eqBarGrad)" data-orig-h="60" data-orig-y="62"/>
+                <rect class="eq-bar" x="78" y="74" width="4" height="36" rx="2" fill="url(#eqBarGrad)" data-orig-h="36" data-orig-y="74"/>
+                <rect class="eq-bar" x="87" y="82" width="4" height="20" rx="2" fill="url(#eqBarGrad)" data-orig-h="20" data-orig-y="82"/>
+              </g>
+              <text id="txtInputSpeech" x="24" y="140" fill="var(--text-dim)" font-family="'JetBrains Mono', monospace" font-size="8.5">"Hello, how can I help?"</text>
+
+              <!-- Center: Transformer Neural Attention Bridge -->
+              <g transform="translate(170, 52)" class="transformer-lattice">
+                <line class="synapse-line" x1="0" y1="0" x2="35" y2="18" stroke="#a273ff" stroke-width="1" opacity="0.45"/>
+                <line class="synapse-line" x1="0" y1="36" x2="35" y2="18" stroke="#48e0e0" stroke-width="1" opacity="0.45"/>
+                <line class="synapse-line" x1="0" y1="72" x2="35" y2="54" stroke="#5b8cff" stroke-width="1" opacity="0.45"/>
+                <line class="synapse-line" x1="35" y1="18" x2="70" y2="36" stroke="#48e0e0" stroke-width="1" opacity="0.45"/>
+                <line class="synapse-line" x1="35" y1="54" x2="70" y2="36" stroke="#a273ff" stroke-width="1" opacity="0.45"/>
+
+                <!-- Interactive Attention Nodes -->
+                <g class="interactive-node" data-node="attn1" data-title="Encoder: Whisper AI" data-info="Acoustic Feature Extraction · 80 Mel Channels" transform="translate(0, 0)">
+                  <circle class="node-core" r="4.5" fill="#a273ff" filter="url(#voiceGlow)"/>
+                  <circle r="1.5" fill="#ffffff"/>
+                </g>
+                <g class="interactive-node" data-node="attn2" data-title="Transformer: Attention Matrix" data-info="Multi-Head Latent Vector Translation" transform="translate(0, 36)">
+                  <circle class="node-core" r="5.5" fill="#48e0e0" filter="url(#voiceGlow)"/>
+                  <circle r="2" fill="#ffffff"/>
+                </g>
+                <g class="interactive-node" data-node="attn3" data-title="Tokenizer: Translation Map" data-info="Offline Vocabulary Vector Match" transform="translate(0, 72)">
+                  <circle class="node-core" r="4.5" fill="#5b8cff" filter="url(#voiceGlow)"/>
+                  <circle r="1.5" fill="#ffffff"/>
+                </g>
+                <g class="interactive-node" data-node="attn4" data-title="Decoder: Synthesizer" data-info="Neural Mel-Spectrogram Generation" transform="translate(35, 18)">
+                  <circle class="node-core" r="4.5" fill="#5b8cff" filter="url(#voiceGlow)"/>
+                  <circle r="1.5" fill="#ffffff"/>
+                </g>
+                <g class="interactive-node" data-node="attn5" data-title="Output: Text-to-Speech" data-info="Waveform Audio Stream Synthesis" transform="translate(35, 54)">
+                  <circle class="node-core" r="4.5" fill="#a273ff" filter="url(#voiceGlow)"/>
+                  <circle r="1.5" fill="#ffffff"/>
+                </g>
+                <g class="interactive-node" data-node="attn6" data-title="Synthesis Engine: VITS" data-info="Neural Vocoder Speech Generation" transform="translate(70, 36)">
+                  <circle class="node-core" r="5" fill="#3ddc97" filter="url(#voiceGlow)"/>
+                  <circle r="2" fill="#ffffff"/>
+                </g>
+
+                <!-- Center Interactive Trigger Button -->
+                <g id="btnTriggerTranslate" class="interactive-btn" cursor="pointer" transform="translate(10, 88)">
+                  <rect width="100" height="24" rx="6" fill="rgba(162,115,255,0.2)" stroke="#a273ff" stroke-width="1.2"/>
+                  <text x="50" y="16" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" text-anchor="middle">▶ TRANSLATE</text>
+                </g>
+              </g>
+
+              <!-- Right Side: Interactive Output Equalizer Bars -->
+              <g class="eq-bars-group" id="eqOutputBars" opacity="0.85">
+                <rect class="eq-bar" x="340" y="80" width="4" height="24" rx="2" fill="url(#eqOutGrad)" data-orig-h="24" data-orig-y="80"/>
+                <rect class="eq-bar" x="349" y="64" width="4" height="56" rx="2" fill="url(#eqOutGrad)" data-orig-h="56" data-orig-y="64"/>
+                <rect class="eq-bar" x="358" y="52" width="4" height="80" rx="2" fill="url(#eqOutGrad)" data-orig-h="80" data-orig-y="52"/>
+                <rect class="eq-bar" x="367" y="68" width="4" height="48" rx="2" fill="url(#eqOutGrad)" data-orig-h="48" data-orig-y="68"/>
+                <rect class="eq-bar" x="376" y="54" width="4" height="76" rx="2" fill="url(#eqOutGrad)" data-orig-h="76" data-orig-y="54"/>
+                <rect class="eq-bar" x="385" y="66" width="4" height="52" rx="2" fill="url(#eqOutGrad)" data-orig-h="52" data-orig-y="66"/>
+                <rect class="eq-bar" x="394" y="74" width="4" height="36" rx="2" fill="url(#eqOutGrad)" data-orig-h="36" data-orig-y="74"/>
+                <rect class="eq-bar" x="403" y="82" width="4" height="20" rx="2" fill="url(#eqOutGrad)" data-orig-h="20" data-orig-y="82"/>
+              </g>
+              <text id="txtTranslatedOutput" x="316" y="140" fill="#a273ff" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600">"வணக்கம், உதவலாமா?"</text>
+
+              <!-- Bottom Telemetry HUD Box -->
+              <g transform="translate(16, 148)">
+                <rect width="428" height="48" rx="8" fill="rgba(8,12,22,0.85)" stroke="var(--border-strong)" stroke-width="1"/>
+                <text id="translatorTelemetryMsg" x="14" y="22" fill="var(--text)" font-family="'JetBrains Mono', monospace" font-size="8.8">
+                  Pipeline: Whisper AI (80 Mel) ➔ HuggingFace Transformer ➔ Offline TTS · 0ms API Call
+                </text>
+                <text x="14" y="38" fill="var(--text-faint)" font-family="'JetBrains Mono', monospace" font-size="8">
+                  Tip: Click [▶ TRANSLATE] or [EN ⇄ TA] to test speech conversion in real-time ✦
+                </text>
+              </g>
+            </svg>
+            <!-- Interactive Node Tooltip HUD -->
+            <div class="project-hud-tooltip" id="hudTooltip2" style="display:none;"></div>
+            <div class="project-hud-hint">Scrub equalizer or click [▶ TRANSLATE] ✦</div>
+          </div>
+          <div class="project-top">
+            <span class="project-status shipped"><span class="dot"></span> personal build</span>
+            <div class="project-title">AI-Powered Offline Language Translator</div>
+            <p class="project-desc">An offline desktop app for multilingual voice translation — speech in, translated speech out — with zero dependency on an internet connection.</p>
+          </div>
+          <div class="arch-viz">
+            <span class="arch-node">Mic input</span><span class="arch-arrow">→</span>
+            <span class="arch-node">Whisper AI</span><span class="arch-arrow">→</span>
+            <span class="arch-node">HF Transformers</span><span class="arch-arrow">→</span>
+            <span class="arch-node">TTS output</span>
+          </div>
+          <div class="stack-row">
+            <span class="tag">Python</span><span class="tag">Whisper AI</span><span class="tag">Hugging Face</span><span class="tag">Speech Recognition</span><span class="tag">TTS</span>
+          </div>
+          <ul class="feature-list">
+            <li>Converts speech to text, translates it, then speaks the result back</li>
+            <li>Runs fully offline — no internet connection required</li>
+            <li>Integrates recognition, translation and speech synthesis into one pipeline</li>
+            <li>Optimized for real-time multilingual processing</li>
+          </ul>
+          <div class="project-foot">
+            <a href="https://github.com/Theerthana254/offline-voice-translator" class="mini-btn" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="mini-btn disabled">Live demo — desktop app</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="eyebrow"><span class="num">04</span><span class="sep">·</span><span class="path">~/experience --log</span></div>
+      <h2 class="section-title reveal"><span class="title-icon" style="color:var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>Experience &amp; Training.</h2>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">June 2026 — August 2026</div>
+          <div class="tl-role">Infosys Springboard Internship 7.0</div>
+          <div class="tl-org">Java Full Stack Development</div>
+          <ul class="tl-list">
+            <li>Completed an industry-oriented internship in Java Full Stack Development</li>
+            <li>Built the Shipment Tracking &amp; Delivery Visibility Platform end-to-end</li>
+            <li>Developed REST APIs and integrated backend services with PostgreSQL</li>
+            <li>Applied OOP, database design and full-stack development practices</li>
+            <li>Collaborated with the team via Git and GitHub under Agile practices</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">23 Jan 2025 — 8 Feb 2025</div>
+          <div class="tl-role">Software Developer Intern</div>
+          <div class="tl-org">California Software Company Limited (Calsoft), Chennai</div>
+          <ul class="tl-list">
+            <li>Contributed to coding, debugging and application performance optimization</li>
+            <li>Worked with Spring Boot Java and Angular to build and refine features</li>
+            <li>Collaborated with the development team to raise software quality</li>
+            <li>Demonstrated adaptability picking up new tools and technologies quickly</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Jun 2026 — Jul 2026</div>
+          <div class="tl-role">Python Developer Intern</div>
+          <div class="tl-org">Codec Technologies Ltd</div>
+          <ul class="tl-list">
+            <li>Developed and tested Python-based modules and scripts, applying object-oriented programming principles</li>
+            <li>Debugged and optimized code to improve functionality and reliability of assigned tasks</li>
+            <li>Collaborated with mentors and team members to deliver assigned work within given timelines</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section" id="certifications">
+    <div class="wrap">
+      <div class="eyebrow"><span class="num">05</span><span class="sep">·</span><span class="path">~/certifications</span></div>
+      <h2 class="section-title reveal"><span class="title-icon" style="color:var(--amber);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></svg></span>Credentials that back the code.</h2>
+
+      <div class="cert-grid">
+        <div class="cert-card reveal">
+          <div class="cert-icon">J</div>
+          <div class="cert-name">Programming in Java</div>
+          <div class="cert-issuer">Core language certification</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon">Py</div>
+          <div class="cert-name">Programming in Python</div>
+          <div class="cert-issuer">Core language certification</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="eyebrow"><span class="num">06</span><span class="sep">·</span><span class="path">~/contact --new</span></div>
+      <h2 class="section-title reveal"><span class="title-icon" style="color:var(--blue);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7 8-17z"/><path d="M10 13l7-7"/></svg></span>Let's build something.</h2>
+
+      <div class="contact-grid">
+        <div class="panel contact-rows reveal" style="padding:8px 20px;">
+          <a class="contact-row" href="mailto:theerthanavenkatachalam8125@gmail.com">
+            <span><span class="k">email</span><br><span class="v">theerthanavenkatachalam8125@gmail.com</span></span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="contact-row" href="tel:+918526677508">
+            <span><span class="k">phone</span><br><span class="v">+91 8526677508</span></span>
+            <span class="arrow">→</span>
+          </a>
+          <div class="contact-row">
+            <span><span class="k">location</span><br><span class="v">Salem, Tamil Nadu</span></span>
+            <span class="arrow">◈</span>
+          </div>
+          <a class="contact-row" href="https://github.com/Theerthana254" target="_blank" rel="noopener">
+            <span><span class="k">github</span><br><span class="v">github.com/Theerthana254</span></span>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-row" href="https://www.linkedin.com/in/theerthana-venkatachalam-a44a82385" target="_blank" rel="noopener">
+            <span><span class="k">linkedin</span><br><span class="v">theerthana-venkatachalam</span></span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+
+        <form class="panel form-panel reveal" id="contactForm" onsubmit="return false;">
+          <div class="form-field">
+            <label for="fname">your name</label>
+            <input type="text" id="fname" placeholder="Jane Recruiter" required>
+          </div>
+          <div class="form-field">
+            <label for="femail">your email</label>
+            <input type="email" id="femail" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-field">
+            <label for="fmsg">message</label>
+            <textarea id="fmsg" placeholder="Tell me about the role or project..." required></textarea>
+          </div>
+          <button class="btn btn-primary send-btn magnetic" id="sendBtn" type="submit">send message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="statusbar">
+  <div class="left">
+    <span class="sb-item"><span class="sb-dot"></span> main</span>
+    <span class="sb-item">Salem, Tamil Nadu</span>
+    <span class="sb-item">0 errors · 0 warnings</span>
+  </div>
+  <div class="right">
+    <span>© <span id="year"></span> <b>Theerthana Venkatachalam</b></span>
+    <a href="https://github.com/Theerthana254" target="_blank" rel="noopener" aria-label="GitHub">⌘ GitHub</a>
+    <a href="https://www.linkedin.com/in/theerthana-venkatachalam-a44a82385" target="_blank" rel="noopener" aria-label="LinkedIn">in LinkedIn</a>
+    <a href="mailto:theerthanavenkatachalam8125@gmail.com" aria-label="Email">✉ Email</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
