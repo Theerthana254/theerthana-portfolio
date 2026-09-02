@@ -459,7 +459,7 @@ function handleCliCommand(rawCmd){
     case 'cat':
       if(arg.includes('resume') || arg.includes('profile') || arg.includes('bio')){
         appendCliOutput(cmd, `
-          <div><b>Theerthana Venkatachalam</b></div>
+          <div><b>Theerthana V</b></div>
           <div>B.E. ECE | Java Full Stack Dev | Spring Boot · React.js · PostgreSQL</div>
           <div>Status: Open to Software Engineer Roles & Internships</div>
         `, 'success');
